@@ -1,5 +1,5 @@
 venv/
+venv310/
 dataset/
 __pycache__/
-*.pyc
-node_modules/
+*.pth

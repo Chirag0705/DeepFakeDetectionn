@@ -13,19 +13,26 @@ def clean_images():
 
         os.makedirs(output_dir, exist_ok=True)
 
+        files = os.listdir(input_dir)
+        print(f"\nProcessing {cls} → {len(files)} files")
+
         count = 0
 
-        for file in os.listdir(input_dir):
+        for i, file in enumerate(files):
             file_path = os.path.join(input_dir, file)
 
             try:
                 with Image.open(file_path) as img:
-                    img = img.convert("RGB")  # ensure RGB
+                    img = img.convert("RGB")
 
                     save_path = os.path.join(output_dir, f"{cls}_{count}.jpg")
                     img.save(save_path)
 
                     count += 1
+
+            
+                if i % 500 == 0:
+                    print(f"{cls}: processed {i}/{len(files)}")#allows for us too track the progress        
 
             except Exception as e:
                 print(f"Skipping {file}: {e}")
