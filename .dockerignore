@@ -1,0 +1,16 @@
+.git
+.gitignore
+.pytest_cache
+.vscode
+__pycache__
+*.py[cod]
+.DS_Store
+.env
+.env.local
+node_modules
+npm-debug.log
+dataset/
+uploads/
+*.db
+*.sqlite
+.cache
