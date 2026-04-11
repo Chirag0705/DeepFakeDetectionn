@@ -19,9 +19,7 @@ cache/
 # Uploaded files
 uploads/
 
-# Database (CRITICAL)
-instance/
-*.db
+echo "deepfake_model.pkl" >> .gitignore
 
 
 # OS files
