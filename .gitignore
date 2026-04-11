@@ -3,3 +3,6 @@ venv310/
 dataset/
 __pycache__/
 *.pth
+cache/
+uploads/
+*.pkl
