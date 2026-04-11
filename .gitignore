@@ -1,5 +1,32 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environment
 venv/
 venv310/
+env/
+
+# Dataset (VERY IMPORTANT - too large)
 dataset/
-__pycache__/
-*.pth
+
+# Cache / temp files
+cache/
+*.cache
+
+# Uploaded files
+uploads/
+
+# Database (CRITICAL)
+instance/
+*.db
+
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
