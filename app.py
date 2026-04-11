@@ -35,7 +35,7 @@ db = SQLAlchemy(app)
 
 # Load the trained model
 try:
-    MODEL = joblib.load('deepfake_model.pkl')
+    MODEL = joblib.load('deepfake_model_optimized.pkl')
     print("✓ Model loaded successfully!")
 except Exception as e:
     print(f"❌ Failed to load model: {e}")
@@ -89,28 +89,56 @@ def login_required(f):
     return decorated_function
 
 
+def extract_hog_features(image_path, image_size=(128, 128)):
+    """Extract HOG features from image"""
+    try:
+        img = cv2.imread(image_path)
+        if img is None:
+            return None
+        
+        img_gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+        img_resized = cv2.resize(img_gray, image_size)
+        
+        features = hog(
+            img_resized,
+            orientations=9,
+            pixels_per_cell=(8, 8),
+            cells_per_block=(2, 2),
+            block_norm='L2-Hys',
+            channel_axis=None
+        )
+        
+        return features
+    except Exception as e:
+        print(f"Error extracting features: {e}")
+        return None
 
 
 def predict_image(image_path):
+    """Make prediction on image"""
     try:
         if MODEL is None:
-            print("❌ Model not loaded")
             return None, None, None
-
-        # ✅ Use model’s own feature extraction
-        prob_fake = MODEL.predict_single(image_path)
-
-        label = 'Fake' if prob_fake > 0.5 else 'Real'
-        confidence = prob_fake * 100 if prob_fake > 0.5 else (1 - prob_fake) * 100
-
-        return label, confidence, {
-            'real_prob': (1 - prob_fake) * 100,
-            'fake_prob': prob_fake * 100
-        }
-
+        
+        features = extract_hog_features(image_path)
+        if features is None:
+            return None, None, None
+        
+        features = features.reshape(1, -1)
+        
+        pred_class = MODEL.predict(features)[0]
+        pred_proba = MODEL.predict_proba(features)[0]
+        
+        label = 'Real' if pred_class == 0 else 'Fake'
+        confidence = max(pred_proba) * 100
+        real_prob = pred_proba[0] * 100
+        fake_prob = pred_proba[1] * 100
+        
+        return label, confidence, {'real_prob': real_prob, 'fake_prob': fake_prob}
     except Exception as e:
-        print("🔥 FULL ERROR:", e)
+        print(f"Prediction error: {e}")
         return None, None, None
+
 
 # ============ ROUTES ============
 

@@ -133,7 +133,7 @@ def main():
     """
     
     # Configuration
-    DATA_DIR = r'C:\Users\Shubh\Documents\deepfake-detector\dataset'
+    DATA_DIR = 'dataset'
     MODEL_SAVE_PATH = 'deepfake_model.pkl'
     
     try:
@@ -220,11 +220,11 @@ def main():
         print(f"\nPlease ensure your dataset is organized as:")
         print(f"  dataset/")
         print(f"  ├── train/")
-        print(f"  │   ├── fake/")
-        print(f"  │   └── real/")
+        print(f"  │   ├── real/")
+        print(f"  │   └── fake/")
         print(f"  └── test/")
-        print(f"      ├── fake/")
-        print(f"      └── real/")
+        print(f"      ├── real/")
+        print(f"      └── fake/")
         sys.exit(1)
     except Exception as e:
         print(f"\n❌ An error occurred: {e}")
